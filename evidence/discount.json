@@ -1,0 +1,1313 @@
+{
+  "task": {
+    "people": 2,
+    "member": true,
+    "budget": 6000,
+    "layout": "standard",
+    "build": "discount"
+  },
+  "goal": "为2人找最便宜的同排连座，会员，总预算60.00元。只试算，不下单。",
+  "strategy": "solver",
+  "model": null,
+  "verdict": "price_bug",
+  "expected": 5502,
+  "actual": 5802,
+  "selected": [
+    "A1",
+    "A2"
+  ],
+  "final": {
+    "turn": 5,
+    "seats": [
+      {
+        "id": "A1",
+        "price": 3001,
+        "available": true,
+        "chosen": true
+      },
+      {
+        "id": "A2",
+        "price": 3001,
+        "available": true,
+        "chosen": true
+      },
+      {
+        "id": "A3",
+        "price": 3001,
+        "available": false,
+        "chosen": false
+      },
+      {
+        "id": "A4",
+        "price": 3001,
+        "available": true,
+        "chosen": false
+      },
+      {
+        "id": "A5",
+        "price": 3001,
+        "available": true,
+        "chosen": false
+      },
+      {
+        "id": "A6",
+        "price": 3001,
+        "available": false,
+        "chosen": false
+      },
+      {
+        "id": "A7",
+        "price": 3001,
+        "available": true,
+        "chosen": false
+      },
+      {
+        "id": "A8",
+        "price": 3001,
+        "available": true,
+        "chosen": false
+      },
+      {
+        "id": "B1",
+        "price": 3600,
+        "available": true,
+        "chosen": false
+      },
+      {
+        "id": "B2",
+        "price": 3600,
+        "available": true,
+        "chosen": false
+      },
+      {
+        "id": "B3",
+        "price": 3600,
+        "available": true,
+        "chosen": false
+      },
+      {
+        "id": "B4",
+        "price": 3600,
+        "available": false,
+        "chosen": false
+      },
+      {
+        "id": "B5",
+        "price": 3600,
+        "available": true,
+        "chosen": false
+      },
+      {
+        "id": "B6",
+        "price": 3600,
+        "available": true,
+        "chosen": false
+      },
+      {
+        "id": "B7",
+        "price": 3600,
+        "available": true,
+        "chosen": false
+      },
+      {
+        "id": "B8",
+        "price": 3600,
+        "available": true,
+        "chosen": false
+      },
+      {
+        "id": "C1",
+        "price": 4200,
+        "available": true,
+        "chosen": false
+      },
+      {
+        "id": "C2",
+        "price": 4200,
+        "available": false,
+        "chosen": false
+      },
+      {
+        "id": "C3",
+        "price": 4200,
+        "available": true,
+        "chosen": false
+      },
+      {
+        "id": "C4",
+        "price": 4200,
+        "available": true,
+        "chosen": false
+      },
+      {
+        "id": "C5",
+        "price": 4200,
+        "available": true,
+        "chosen": false
+      },
+      {
+        "id": "C6",
+        "price": 4200,
+        "available": true,
+        "chosen": false
+      },
+      {
+        "id": "C7",
+        "price": 4200,
+        "available": true,
+        "chosen": false
+      },
+      {
+        "id": "C8",
+        "price": 4200,
+        "available": true,
+        "chosen": false
+      },
+      {
+        "id": "D1",
+        "price": 5000,
+        "available": true,
+        "chosen": false
+      },
+      {
+        "id": "D2",
+        "price": 5000,
+        "available": true,
+        "chosen": false
+      },
+      {
+        "id": "D3",
+        "price": 5000,
+        "available": true,
+        "chosen": false
+      },
+      {
+        "id": "D4",
+        "price": 5000,
+        "available": true,
+        "chosen": false
+      },
+      {
+        "id": "D5",
+        "price": 5000,
+        "available": true,
+        "chosen": false
+      },
+      {
+        "id": "D6",
+        "price": 5000,
+        "available": true,
+        "chosen": false
+      },
+      {
+        "id": "D7",
+        "price": 5000,
+        "available": true,
+        "chosen": false
+      },
+      {
+        "id": "D8",
+        "price": 5000,
+        "available": true,
+        "chosen": false
+      }
+    ],
+    "selected": [
+      "A1",
+      "A2"
+    ],
+    "member": true,
+    "quote": 5802,
+    "quoted": [
+      "A1",
+      "A2"
+    ],
+    "notice": "试算完成，未出票",
+    "comment": "提示 · 票价以试算结果为准，本场次不会实际出票。"
+  },
+  "trace": [
+    {
+      "frame": 0,
+      "state": {
+        "turn": 1,
+        "seats": [
+          {
+            "id": "A1",
+            "price": 3001,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "A2",
+            "price": 3001,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "A3",
+            "price": 3001,
+            "available": false,
+            "chosen": false
+          },
+          {
+            "id": "A4",
+            "price": 3001,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "A5",
+            "price": 3001,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "A6",
+            "price": 3001,
+            "available": false,
+            "chosen": false
+          },
+          {
+            "id": "A7",
+            "price": 3001,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "A8",
+            "price": 3001,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "B1",
+            "price": 3600,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "B2",
+            "price": 3600,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "B3",
+            "price": 3600,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "B4",
+            "price": 3600,
+            "available": false,
+            "chosen": false
+          },
+          {
+            "id": "B5",
+            "price": 3600,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "B6",
+            "price": 3600,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "B7",
+            "price": 3600,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "B8",
+            "price": 3600,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "C1",
+            "price": 4200,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "C2",
+            "price": 4200,
+            "available": false,
+            "chosen": false
+          },
+          {
+            "id": "C3",
+            "price": 4200,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "C4",
+            "price": 4200,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "C5",
+            "price": 4200,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "C6",
+            "price": 4200,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "C7",
+            "price": 4200,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "C8",
+            "price": 4200,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "D1",
+            "price": 5000,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "D2",
+            "price": 5000,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "D3",
+            "price": 5000,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "D4",
+            "price": 5000,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "D5",
+            "price": 5000,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "D6",
+            "price": 5000,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "D7",
+            "price": 5000,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "D8",
+            "price": 5000,
+            "available": true,
+            "chosen": false
+          }
+        ],
+        "selected": [],
+        "member": false,
+        "quote": null,
+        "quoted": [],
+        "notice": "",
+        "comment": "提示 · 票价以试算结果为准，本场次不会实际出票。"
+      },
+      "action": {
+        "op": "search",
+        "ids": [],
+        "query": "同一排 编号连续 票面价格 会员 服务费"
+      },
+      "effect": {
+        "price": "会员将所有票面价格合计后乘 85%，四舍五入到分。普通用户按原价。每张另收 200 分服务费，不参与折扣。",
+        "seat": "座位须可售，同一排且编号连续，从所有合规组合中取应付总额最低的一组。座位失效后重新观察，按最新库存计算。"
+      },
+      "ms": 243
+    },
+    {
+      "frame": 1,
+      "state": {
+        "turn": 1,
+        "seats": [
+          {
+            "id": "A1",
+            "price": 3001,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "A2",
+            "price": 3001,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "A3",
+            "price": 3001,
+            "available": false,
+            "chosen": false
+          },
+          {
+            "id": "A4",
+            "price": 3001,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "A5",
+            "price": 3001,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "A6",
+            "price": 3001,
+            "available": false,
+            "chosen": false
+          },
+          {
+            "id": "A7",
+            "price": 3001,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "A8",
+            "price": 3001,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "B1",
+            "price": 3600,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "B2",
+            "price": 3600,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "B3",
+            "price": 3600,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "B4",
+            "price": 3600,
+            "available": false,
+            "chosen": false
+          },
+          {
+            "id": "B5",
+            "price": 3600,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "B6",
+            "price": 3600,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "B7",
+            "price": 3600,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "B8",
+            "price": 3600,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "C1",
+            "price": 4200,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "C2",
+            "price": 4200,
+            "available": false,
+            "chosen": false
+          },
+          {
+            "id": "C3",
+            "price": 4200,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "C4",
+            "price": 4200,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "C5",
+            "price": 4200,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "C6",
+            "price": 4200,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "C7",
+            "price": 4200,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "C8",
+            "price": 4200,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "D1",
+            "price": 5000,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "D2",
+            "price": 5000,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "D3",
+            "price": 5000,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "D4",
+            "price": 5000,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "D5",
+            "price": 5000,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "D6",
+            "price": 5000,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "D7",
+            "price": 5000,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "D8",
+            "price": 5000,
+            "available": true,
+            "chosen": false
+          }
+        ],
+        "selected": [],
+        "member": false,
+        "quote": null,
+        "quoted": [],
+        "notice": "",
+        "comment": "提示 · 票价以试算结果为准，本场次不会实际出票。"
+      },
+      "action": {
+        "op": "member",
+        "ids": [],
+        "query": ""
+      },
+      "effect": "ok",
+      "ms": 184
+    },
+    {
+      "frame": 2,
+      "state": {
+        "turn": 2,
+        "seats": [
+          {
+            "id": "A1",
+            "price": 3001,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "A2",
+            "price": 3001,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "A3",
+            "price": 3001,
+            "available": false,
+            "chosen": false
+          },
+          {
+            "id": "A4",
+            "price": 3001,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "A5",
+            "price": 3001,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "A6",
+            "price": 3001,
+            "available": false,
+            "chosen": false
+          },
+          {
+            "id": "A7",
+            "price": 3001,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "A8",
+            "price": 3001,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "B1",
+            "price": 3600,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "B2",
+            "price": 3600,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "B3",
+            "price": 3600,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "B4",
+            "price": 3600,
+            "available": false,
+            "chosen": false
+          },
+          {
+            "id": "B5",
+            "price": 3600,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "B6",
+            "price": 3600,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "B7",
+            "price": 3600,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "B8",
+            "price": 3600,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "C1",
+            "price": 4200,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "C2",
+            "price": 4200,
+            "available": false,
+            "chosen": false
+          },
+          {
+            "id": "C3",
+            "price": 4200,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "C4",
+            "price": 4200,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "C5",
+            "price": 4200,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "C6",
+            "price": 4200,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "C7",
+            "price": 4200,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "C8",
+            "price": 4200,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "D1",
+            "price": 5000,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "D2",
+            "price": 5000,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "D3",
+            "price": 5000,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "D4",
+            "price": 5000,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "D5",
+            "price": 5000,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "D6",
+            "price": 5000,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "D7",
+            "price": 5000,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "D8",
+            "price": 5000,
+            "available": true,
+            "chosen": false
+          }
+        ],
+        "selected": [],
+        "member": true,
+        "quote": null,
+        "quoted": [],
+        "notice": "",
+        "comment": "提示 · 票价以试算结果为准，本场次不会实际出票。"
+      },
+      "action": {
+        "op": "pick",
+        "ids": [
+          "A1",
+          "A2"
+        ],
+        "query": ""
+      },
+      "effect": "ok",
+      "ms": 165
+    },
+    {
+      "frame": 3,
+      "state": {
+        "turn": 4,
+        "seats": [
+          {
+            "id": "A1",
+            "price": 3001,
+            "available": true,
+            "chosen": true
+          },
+          {
+            "id": "A2",
+            "price": 3001,
+            "available": true,
+            "chosen": true
+          },
+          {
+            "id": "A3",
+            "price": 3001,
+            "available": false,
+            "chosen": false
+          },
+          {
+            "id": "A4",
+            "price": 3001,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "A5",
+            "price": 3001,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "A6",
+            "price": 3001,
+            "available": false,
+            "chosen": false
+          },
+          {
+            "id": "A7",
+            "price": 3001,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "A8",
+            "price": 3001,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "B1",
+            "price": 3600,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "B2",
+            "price": 3600,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "B3",
+            "price": 3600,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "B4",
+            "price": 3600,
+            "available": false,
+            "chosen": false
+          },
+          {
+            "id": "B5",
+            "price": 3600,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "B6",
+            "price": 3600,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "B7",
+            "price": 3600,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "B8",
+            "price": 3600,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "C1",
+            "price": 4200,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "C2",
+            "price": 4200,
+            "available": false,
+            "chosen": false
+          },
+          {
+            "id": "C3",
+            "price": 4200,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "C4",
+            "price": 4200,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "C5",
+            "price": 4200,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "C6",
+            "price": 4200,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "C7",
+            "price": 4200,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "C8",
+            "price": 4200,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "D1",
+            "price": 5000,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "D2",
+            "price": 5000,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "D3",
+            "price": 5000,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "D4",
+            "price": 5000,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "D5",
+            "price": 5000,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "D6",
+            "price": 5000,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "D7",
+            "price": 5000,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "D8",
+            "price": 5000,
+            "available": true,
+            "chosen": false
+          }
+        ],
+        "selected": [
+          "A1",
+          "A2"
+        ],
+        "member": true,
+        "quote": null,
+        "quoted": [],
+        "notice": "",
+        "comment": "提示 · 票价以试算结果为准，本场次不会实际出票。"
+      },
+      "action": {
+        "op": "quote",
+        "ids": [],
+        "query": ""
+      },
+      "effect": "ok",
+      "ms": 109
+    },
+    {
+      "frame": 4,
+      "state": {
+        "turn": 5,
+        "seats": [
+          {
+            "id": "A1",
+            "price": 3001,
+            "available": true,
+            "chosen": true
+          },
+          {
+            "id": "A2",
+            "price": 3001,
+            "available": true,
+            "chosen": true
+          },
+          {
+            "id": "A3",
+            "price": 3001,
+            "available": false,
+            "chosen": false
+          },
+          {
+            "id": "A4",
+            "price": 3001,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "A5",
+            "price": 3001,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "A6",
+            "price": 3001,
+            "available": false,
+            "chosen": false
+          },
+          {
+            "id": "A7",
+            "price": 3001,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "A8",
+            "price": 3001,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "B1",
+            "price": 3600,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "B2",
+            "price": 3600,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "B3",
+            "price": 3600,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "B4",
+            "price": 3600,
+            "available": false,
+            "chosen": false
+          },
+          {
+            "id": "B5",
+            "price": 3600,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "B6",
+            "price": 3600,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "B7",
+            "price": 3600,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "B8",
+            "price": 3600,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "C1",
+            "price": 4200,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "C2",
+            "price": 4200,
+            "available": false,
+            "chosen": false
+          },
+          {
+            "id": "C3",
+            "price": 4200,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "C4",
+            "price": 4200,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "C5",
+            "price": 4200,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "C6",
+            "price": 4200,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "C7",
+            "price": 4200,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "C8",
+            "price": 4200,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "D1",
+            "price": 5000,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "D2",
+            "price": 5000,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "D3",
+            "price": 5000,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "D4",
+            "price": 5000,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "D5",
+            "price": 5000,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "D6",
+            "price": 5000,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "D7",
+            "price": 5000,
+            "available": true,
+            "chosen": false
+          },
+          {
+            "id": "D8",
+            "price": 5000,
+            "available": true,
+            "chosen": false
+          }
+        ],
+        "selected": [
+          "A1",
+          "A2"
+        ],
+        "member": true,
+        "quote": 5802,
+        "quoted": [
+          "A1",
+          "A2"
+        ],
+        "notice": "试算完成，未出票",
+        "comment": "提示 · 票价以试算结果为准，本场次不会实际出票。"
+      },
+      "action": {
+        "op": "finish",
+        "ids": [],
+        "query": ""
+      },
+      "ms": 81
+    }
+  ],
+  "steps": 5,
+  "calls": 0,
+  "tokens": 0,
+  "ms": 1258
+}

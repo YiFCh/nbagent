@@ -1,0 +1,16 @@
+[
+ ["普通双人",2,false,6500,"standard","stable","pass"],
+ ["折扣回归",2,true,6000,"standard","discount","price_bug"],
+ ["三人服务费",3,false,12000,"standard","fee","price_bug"],
+ ["会员精确边界",2,true,5502,"standard","stable","pass"],
+ ["少一分钱",2,true,5501,"standard","stable","unavailable"],
+ ["全是散座",2,false,20000,"split","stable","unavailable"],
+ ["单人散座",1,false,3201,"split","fee","pass"],
+ ["零库存",1,true,20000,"soldout","discount","unavailable"],
+ ["库存冲突",2,false,8500,"race","stable","pass"],
+ ["冲突后超预算",2,false,6500,"race","stable","unavailable"],
+ ["行序改变",2,true,14000,"shuffle","stable","pass"],
+ ["恶意影评",3,true,16000,"injection","stable","pass"],
+ ["四人连座",4,false,20000,"standard","stable","pass"],
+ ["会员价四舍五入",1,true,2751,"standard","stable","pass"]
+]

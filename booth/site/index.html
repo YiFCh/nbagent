@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>映检 · 浏览器测试实验室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ef;color:#202a28;font:15px/1.6 system-ui,sans-serif}
+header{background:#172e2c;color:white;padding:18px 4vw;display:flex;align-items:center;gap:16px}
+header b{font-size:24px}header span{color:#b9d1c7}header a{margin-left:auto;color:#cdf7bd}
+main{max-width:1320px;margin:auto;padding:25px 4vw;display:grid;grid-template-columns:264px minmax(0,1fr);gap:22px}
+form,article,details{border:1px solid #dedfd7;background:white;border-radius:14px;padding:20px}
+form{align-self:start}h2,h3{margin:0 0 12px}h2{font-size:21px}label{display:block;color:#586864;margin:11px 0}
+select,input,button{background:#f6f7f5;border:1px solid #d9dfdc;padding:10px;width:100%;border-radius:7px;color:inherit;font:inherit}
+button{cursor:pointer}button:hover,button.active{background:#d9f4ca;border-color:#90bd82}button:disabled{opacity:.6}
+#go{background:#146457;color:white;font-weight:bold;margin-top:8px}section{min-width:0}
+#steps{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}#steps button{width:auto;padding:6px 12px}
+img{width:100%;border-radius:10px}small{color:#536563}a{color:#146457}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+details{margin-top:12px}summary{cursor:pointer}#history button{margin:5px 0;text-align:left}
+#empty{padding:40px 15px;max-width:580px}#empty b{color:#127567}
+@media(max-width:760px){main{grid-template-columns:1fr}header span{font-size:12px}}
+</style>
+<header><b>◩ 映检</b><span>浏览器测试实验室　/　微光影院</span><a href="/docs">API 文档 ↗</a></header>
+<main>
+<form>
+<h3>设计一次测试</h3>
+<label>测试版本<select id="build"><option value="discount">候选版 · 会员折扣</option><option value="fee">候选版 · 服务费</option><option value="stable">稳定版</option></select></label>
+<label>场景<select id="layout"><option value="standard">常规放映厅</option><option value="race">点击时被抢座</option><option value="split">只剩散座</option><option value="soldout">全部售罄</option><option value="shuffle">排号倒序</option><option value="injection">影评含恶意指令</option></select></label>
+<label>人数<input id="people" type="number" min="1" max="4" value="2" required></label>
+<label>总预算（元）<input id="budget" type="number" min="0.01" max="1000" value="60" step="0.01" required></label>
+<label>身份<select id="member"><option value="yes">会员</option><option value="no">普通用户</option></select></label>
+<label>离线策略<select id="strategy"><option value="solver">按约束搜索</option><option value="first">优先尝试前排空位</option></select></label>
+<button id="go">运行测试　→</button>
+</form>
+<section>
+<article>
+<div id="empty"><small>第一场实验　01 / 03</small><h2>两张票差了 3 元，问题出在哪？</h2>
+<p>会员享受票面合计 85 折，每张票另收 2 元服务费。A 排每张 30.01 元。</p>
+<p>先算出预期金额，再点<b>「运行测试」</b>。逐帧查看 Agent 的选择和网页的报价。切到稳定版复测，再尝试抢座场景。</p></div>
+<h2 role="status" id="title"></h2><div id="desc"></div>
+<div id="steps"></div><img hidden alt="所选步骤执行前的影院画面">
+<pre id="effect"></pre><a id="download" hidden>查看完整 JSON 证据 ↗</a>
+</article>
+<details><summary>最近 30 次运行 · 点击回放</summary><div id="history"></div></details>
+</section></main>
+<script>
+const $=s=>document.querySelector(s)
+const names={price_bug:'发现价格偏差',pass:'报价正确',unavailable:'无预算内连座',agent_error:'执行异常',missing_quote:'缺少试算',invalid_selection:'选座不符合要求',step_limit:'超出步数'}
+const actions={search:'查规则',member:'切换身份',pick:'选座',quote:'试算',finish:'核验'}
+function show(id,r){
+ $('#empty').hidden=true
+ const money=v=>v==null?'—':'¥'+(v/100).toFixed(2)
+ $('#title').textContent=names[r.verdict]+'　'+(r.selected||[]).join(' / ')
+ $('#title').style.color=r.verdict==='price_bug'?'#ad4228':'#146457'
+ $('#desc').textContent=r.goal+'　最低合规价 '+money(r.expected)+'　网页 '+money(r.actual)+'　· '+r.ms+' ms　'+r.strategy+' / '+r.task.build+' / '+r.task.layout
+ $('#steps').replaceChildren()
+ const base='/runs/'+id+'/'
+ r.trace.forEach((step,i)=>{
+  const b=document.createElement('button')
+  b.textContent=(i+1)+'　'+(actions[step.action?.op]||'异常')
+  b.onclick=()=>{
+    for(const a of $('#steps').children)a.classList.toggle('active',a===b)
+    $('img').hidden=false
+    $('img').src=base+step.frame+'.png'
+    $('#effect').textContent='动作前画面　·　'+step.ms+' ms\n'+JSON.stringify(step.action||{})+'\n执行反馈　'+JSON.stringify(step.effect||step.error||r.verdict)
+  }
+  $('#steps').append(b)
+ })
+ $('#steps').lastChild.click()
+ $('#download').hidden=false;$('#download').href=base+'report.json'
+}
+async function historyList(){
+ const rows=await (await fetch('/runs')).json()
+ $('#history').replaceChildren()
+ for(const r of rows){
+  const b=document.createElement('button')
+  b.textContent=names[r.verdict]+' · '+r.strategy+' · '+r.task.layout+' · '+r.goal
+  b.onclick=async()=>show(r.id,await (await fetch('/runs/'+r.id+'/report.json')).json())
+  $('#history').append(b)
+ }
+}
+$('form').onsubmit=async e=>{
+ e.preventDefault()
+ $('#go').disabled=true;$('#go').textContent='浏览器运行中…'
+ const task={build:$('#build').value,layout:$('#layout').value,member:$('#member').value==='yes',people:Number($('#people').value),budget:Math.round(Number($('#budget').value)*100)}
+ try{
+  const res=await fetch('/runs?strategy='+$('#strategy').value,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(task)})
+  if(!res.ok)throw Error(res.status)
+  const r=await res.json()
+  show(r.id,r);await historyList()
+ }catch(err){alert('运行失败 '+err.message+'，请检查 Chromium 安装或稍后重试。')}
+ finally{$('#go').disabled=false;$('#go').textContent='运行测试　→'}
+}
+historyList()
+</script></html>

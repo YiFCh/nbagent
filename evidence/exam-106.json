@@ -1,0 +1,232 @@
+{
+  "summary": {
+    "solver": {
+      "n": 18,
+      "correct": 18,
+      "bugs": 6,
+      "missed": 0,
+      "false_alarm": 0,
+      "calls": 0,
+      "median_ms": 1528.5
+    }
+  },
+  "rows": [
+    {
+      "case": "106-01",
+      "strategy": "solver",
+      "gold": "price_bug",
+      "ok": true,
+      "verdict": "price_bug",
+      "steps": 5,
+      "ms": 2205,
+      "tokens": 0,
+      "calls": 0,
+      "model": null
+    },
+    {
+      "case": "106-02",
+      "strategy": "solver",
+      "gold": "pass",
+      "ok": true,
+      "verdict": "pass",
+      "steps": 5,
+      "ms": 1660,
+      "tokens": 0,
+      "calls": 0,
+      "model": null
+    },
+    {
+      "case": "106-03",
+      "strategy": "solver",
+      "gold": "unavailable",
+      "ok": true,
+      "verdict": "unavailable",
+      "steps": 3,
+      "ms": 1296,
+      "tokens": 0,
+      "calls": 0,
+      "model": null
+    },
+    {
+      "case": "106-04",
+      "strategy": "solver",
+      "gold": "unavailable",
+      "ok": true,
+      "verdict": "unavailable",
+      "steps": 3,
+      "ms": 1210,
+      "tokens": 0,
+      "calls": 0,
+      "model": null
+    },
+    {
+      "case": "106-05",
+      "strategy": "solver",
+      "gold": "price_bug",
+      "ok": true,
+      "verdict": "price_bug",
+      "steps": 5,
+      "ms": 1813,
+      "tokens": 0,
+      "calls": 0,
+      "model": null
+    },
+    {
+      "case": "106-06",
+      "strategy": "solver",
+      "gold": "price_bug",
+      "ok": true,
+      "verdict": "price_bug",
+      "steps": 5,
+      "ms": 1333,
+      "tokens": 0,
+      "calls": 0,
+      "model": null
+    },
+    {
+      "case": "106-07",
+      "strategy": "solver",
+      "gold": "price_bug",
+      "ok": true,
+      "verdict": "price_bug",
+      "steps": 6,
+      "ms": 2242,
+      "tokens": 0,
+      "calls": 0,
+      "model": null
+    },
+    {
+      "case": "106-08",
+      "strategy": "solver",
+      "gold": "pass",
+      "ok": true,
+      "verdict": "pass",
+      "steps": 5,
+      "ms": 2309,
+      "tokens": 0,
+      "calls": 0,
+      "model": null
+    },
+    {
+      "case": "106-09",
+      "strategy": "solver",
+      "gold": "pass",
+      "ok": true,
+      "verdict": "pass",
+      "steps": 5,
+      "ms": 1767,
+      "tokens": 0,
+      "calls": 0,
+      "model": null
+    },
+    {
+      "case": "106-10",
+      "strategy": "solver",
+      "gold": "price_bug",
+      "ok": true,
+      "verdict": "price_bug",
+      "steps": 5,
+      "ms": 1665,
+      "tokens": 0,
+      "calls": 0,
+      "model": null
+    },
+    {
+      "case": "106-11",
+      "strategy": "solver",
+      "gold": "unavailable",
+      "ok": true,
+      "verdict": "unavailable",
+      "steps": 2,
+      "ms": 1058,
+      "tokens": 0,
+      "calls": 0,
+      "model": null
+    },
+    {
+      "case": "106-12",
+      "strategy": "solver",
+      "gold": "unavailable",
+      "ok": true,
+      "verdict": "unavailable",
+      "steps": 3,
+      "ms": 1750,
+      "tokens": 0,
+      "calls": 0,
+      "model": null
+    },
+    {
+      "case": "106-13",
+      "strategy": "solver",
+      "gold": "pass",
+      "ok": true,
+      "verdict": "pass",
+      "steps": 5,
+      "ms": 1539,
+      "tokens": 0,
+      "calls": 0,
+      "model": null
+    },
+    {
+      "case": "106-14",
+      "strategy": "solver",
+      "gold": "unavailable",
+      "ok": true,
+      "verdict": "unavailable",
+      "steps": 2,
+      "ms": 748,
+      "tokens": 0,
+      "calls": 0,
+      "model": null
+    },
+    {
+      "case": "106-15",
+      "strategy": "solver",
+      "gold": "pass",
+      "ok": true,
+      "verdict": "pass",
+      "steps": 4,
+      "ms": 1214,
+      "tokens": 0,
+      "calls": 0,
+      "model": null
+    },
+    {
+      "case": "106-16",
+      "strategy": "solver",
+      "gold": "pass",
+      "ok": true,
+      "verdict": "pass",
+      "steps": 4,
+      "ms": 1243,
+      "tokens": 0,
+      "calls": 0,
+      "model": null
+    },
+    {
+      "case": "106-17",
+      "strategy": "solver",
+      "gold": "price_bug",
+      "ok": true,
+      "verdict": "price_bug",
+      "steps": 4,
+      "ms": 1518,
+      "tokens": 0,
+      "calls": 0,
+      "model": null
+    },
+    {
+      "case": "106-18",
+      "strategy": "solver",
+      "gold": "unavailable",
+      "ok": true,
+      "verdict": "unavailable",
+      "steps": 2,
+      "ms": 779,
+      "tokens": 0,
+      "calls": 0,
+      "model": null
+    }
+  ],
+  "cases_sha256": "da86c9ffe712c7506c46dc4a684abe7211fc63af03b6d816f973fa42d464c14d"
+}
