@@ -1,79 +1,68 @@
-# 映检　｜　让 Agent 找到一张电影票里的错误
+# NB Agent　｜　从第一行 Python 到能交付的工作助手
 
-**Python · Playwright · FastAPI · Tool Calling · 视觉模型 · 自动评测**
+一门为学过单 Agent 入门课、还没有独立交付过完整应用的开发者设计的中文项目课。你将做两件实际工作。
 
-会员买两张 30.01 元的票，每张另收 2 元服务费。网页报了 58.02 元。模型说它已经成功选座。你怎么判断出错的是模型、网页，还是测试本身？
+**主项目「岗位研究助手」**　给它一份简历和一批职位原文，它要区分必需项、加分项和资格限制，检索简历证据，指出哪些结论需要人确认，交付一份可追溯的 Excel 和练习计划。修改简历后可以重新分析，批处理中断可以继续。
 
-这是一门中文项目课。你会写一个能操作真实 Chromium 的测试 Agent，让它在模拟影院中选座、遇到抢座后重新规划、读取报价、留存证据，再把相同动作放到稳定版本复测。所有场景均为合成数据，没有真实购票入口。
+**操作专项「映检」**　让 Agent 控制 Chromium 选座、应对库存变化、核对价格，再用同样的动作重放两个版本。随后回到主项目，练习从原生桌面窗口截图定位按钮，生成复核清单。
 
-[今天的第一课](course/start.md)　·　[六关编码实训](course/workshop.md)　·　[模型与浏览器实验](course/field.md)　·　[毕业考核与面试](course/final.md)　·　[实测记录](evidence/benchmark.json)
+[从第一节开始](academy/01.md)　·　[十关作业](practice/mine.py)　·　[示例工作簿](evidence/jobs.xlsx)　·　[示例学习计划](evidence/plan.md)　·　[毕业项目](academy/exam.md)
 
-![候选版试算 58.02 元，独立核验为 55.02 元。控制台可回放每轮观测和动作。](evidence/console.png)
+## 先用十分钟看清交付物
 
-## 先做一次取证
-
-在仓库根目录运行。建议 Python 3.12，使用 [uv](https://docs.astral.sh/uv/getting-started/installation/) 管理依赖。首次安装需联网，此后的离线实验无需模型账号。
+安装 [uv](https://docs.astral.sh/uv/getting-started/installation/)，在仓库根目录运行。推荐 Python 3.12。前三个命令无需模型账号、浏览器或 Docker。
 
 ```bash
 uv sync --locked --python 3.12
-uv run --frozen playwright install chromium
-uv run --frozen python -m booth.replay evidence/discount.json
-uv run --frozen uvicorn booth.app:app --host 127.0.0.1 --port 3000
+uv run python -m scout --limit 3
+uv run python -m scout
 ```
 
-已有系统 Chromium 的 Linux 云机可跳过第二行，先运行 `export CHROME=/usr/bin/chromium`。若浏览器缺系统库，可在具备相应安装权限的机器使用 `uv run playwright install --with-deps chromium`。本机访问 [实验室](http://127.0.0.1:3000) 或 [接口文档](http://127.0.0.1:3000/docs)。云端使用平台的私有端口转发。终端 Ctrl+C 关闭服务。
+全新数据库第一次应停在 3/30，第二次完成 30/30。打开终端输出目录里的 jobs.xlsx、plan.md 和 audit.json。查找 J01，找到两项有简历证据的要求和一项待补证据。再看 J08，解释为什么系统让人复核。重复执行已完成的批次会复用结果。
 
-回放应先得到 `price_bug`，再得到 `pass`。网页点「运行测试」，从最后一帧倒着查。选座时点了什么？何时第一次看到了错误？切换到稳定版再跑一次。具体操作见[第一课](course/start.md)。
+输入是[30 份虚构岗位和虚构简历](samples/brief.json)，不代表招聘行情或任何人的实际水平。默认按词典与规则运行。模型研究、双角色复核、向量和截图规划分别需要配置，见[模型实验](academy/02.md)。没有模型账号可以先完成离线实验和模拟协议调试。
 
-## 学习路径
+## 课程地图
 
-适合已接触过单 Agent 工具调用、还没有独立交付过应用的学习者。允许查文档。每一阶段都留一份自己写的代码和失败记录。
+每关先写自己的函数，再用 `uv run python -m practice.grade 1` 检查，把末尾数字换成关号。第一次看到未实现提示是练习起点。[参考实现](solutions/steps.py) 与作业分开。独立交付时要能改掉老师没有预告的条件。
 
-|阶段|动手产物|进入下一阶段的标准|
+|进度|动手内容|验收产物|
 |---|---|---|
-|入门诊断|一份能复现的缺陷报告|能独立手算票价并指出出错步骤|
-|01–03 Python|金额、连座、预算求解器|通过公开测试，能应对乱序、跨排和一分钱边界|
-|04–06 Agent|接入浏览器的个人策略、判定器、评测统计|自己的代码能处理抢座，能解释漏报|
-|工程实验|浏览器适配器、受限工具、HTTP 服务、故障回放|能复现一次页面变更引发的故障并修复|
-|模型实验|文本与截图规划、规则检索、成本与错误对照|能拿出真实调用证据，分清模型能力和程序保证|
-|独立毕业项目|新规则、陌生布局、接口变更、盲测与答辩|别人能复跑，临时改需求也能交付|
+|[01–03 基础与手写循环](academy/01.md)|拆句、否定、状态、工具与预算|自己的分类器进入真实批次，解释一次错误|
+|[04–05 检索、模型与记忆](academy/02.md)|词法/向量检索、RRF、上下文、过期事实|带原文引用的单岗报告、对照实验|
+|[06 浏览器与桌面](academy/03.md)|完成[映检六关](course/workshop.md)，截图、坐标与执行后核验|价格缺陷重放和桌面复核清单|
+|[07–09 工具与研究](academy/04.md)|MCP、跨来源证据核对、研究员与复核员|实连工具、争议记录、双角色成本对照|
+|[10 服务与故障演练](academy/05.md)|FastAPI、SQL、租约、Redis、Docker|中断恢复、并发测试、下载报告|
+|[综合答辩](academy/exam.md)|新数据和临时变更、评测、面试|可复现的个人项目与代码审查记录|
 
-练习只改 [labs/student.py](labs/student.py)，文件有意留空，先运行 `uv run python -m labs.check 1` 看提示。参考系统和练习相互独立。第四关完成后可让自己的策略在相同的真实浏览器下参赛。
-
-```bash
-uv run --frozen python -m booth.bench --strategies student --one
-uv run --frozen python -m booth.bench
-uv run --frozen pytest -q
-```
-
-## 哪些结论已经有证据
-
-|策略|输入|正确判定|漏报的价格缺陷|
-|---|---|---|---|
-|first|按展示顺序尝试首组预算内空位|8 / 14|1 / 2|
-|solver|按排检查连续性并比较总价|14 / 14|0 / 2|
-|model|结构化页面观测 + 函数调用|需自行接入实测|待测|
-|vision|截图 + 部分结构化状态 + 函数调用|需自行接入实测|待测|
-
-另用 [106 号种子生成的 18 道题](evidence/exam-106.json) 测试 solver，18 道判定正确，其中 6 道应报告错价。生成方式见[毕业考核](course/final.md)。两份报告都去掉了仅当前机器有效的截图目录 ID。
-
-上表来自仓库内已知的 14 道开发题，包含人为植入的两条应报错样例。离线策略没有调用大模型。真实模型适配器做过模拟协议测试。代码可控制独立 Chromium 的合成页面，不能接管个人桌面。Web 控制台只运行离线策略，供个人学习，未做登录或多用户隔离。模型和视觉实验从命令行显式启动。
-
-## 从一条请求读代码
+## 系统边界
 
 ```mermaid
 flowchart LR
-  A[命令行或控制台] --> B[任务规格]
-  B --> C[浏览器观测]
-  C --> D[规则 / 学员 / 模型规划]
-  D --> E{动作校验}
-  E -->|查规则| F[条款检索]
-  F --> C
-  E -->|选座或试算| G[Playwright]
-  G --> C
-  E -->|结束| H[独立验收]
-  H --> I[截图与 JSON]
-  I --> J[跨版本重放]
+    A[简历与岗位] --> B[任务快照]
+    B --> C[(SQLite 或 PostgreSQL)]
+    C --> D[领取单岗]
+    D --> E{规划方式}
+    E --> F[离线规则或学员代码]
+    E --> G[模型提议检索词]
+    G --> H[检索简历证据]
+    H --> G
+    G --> I[提交结构化结论]
+    I --> J[核对引用与资格提示]
+    F --> J
+    J --> K[可选模型复核]
+    K --> L[带租约提交]
+    L --> C
+    C --> M[Excel 与审计记录]
+    M --> N[桌面复核练习]
 ```
 
-从 [agent.run](booth/agent.py) 读循环，沿着 [浏览器执行](booth/browser.py) 找到[影院网页](booth/site/cinema.html)，最后看[验收器](booth/spec.py)与[回放器](booth/replay.py)。模型只提议操作，验收器根据页面重新计算结果。控制台接口在 [app.py](booth/app.py)。[CI](.github/workflows/check.yml) 不使用密钥。
+[主程序](scout/__main__.py) · [模型与工具](scout/agents.py) · [证据判定](scout/core.py) · [存储](scout/store.py) · [报告](scout/report.py) · [浏览器专项入口](CINEMA.md)
+
+这是个人学习环境。输入、检索记录和历史结果保存在本机，API 没有用户认证。使用脱敏资料，服务只绑定本机。它不采集外站岗位、不投简历、不操作私人账号。模型调用由命令行显式开启。桌面代码只向课程窗口发送事件。
+
+## 可复核的结果
+
+- [抽取实验](evidence/extraction.json) 的 15 条公开文本共有 15 个必需技能标注。纯关键词命中 15、误报 7。逐行规则命中 13、误报 0、漏报 2。两种策略各有代价。
+- [浏览器对照](evidence/benchmark.json) 在 14 个教学场景中分别正确判定 8 个和 14 个。可用[真实动作记录](evidence/discount.json)重放价格偏差。
+- [运行与验收说明](academy/05.md)列出本地和容器验证方法。真实大模型效果、陌生业务泛化和学员就业结果仍需独立验证。
